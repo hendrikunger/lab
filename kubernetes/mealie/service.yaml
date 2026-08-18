@@ -1,28 +1,15 @@
 apiVersion: v1
 kind: Service
 metadata:
-  creationTimestamp: "2026-08-18T09:38:27Z"
   labels:
     app: mealie
   name: mealie
   namespace: mealie
-  resourceVersion: "41544"
-  uid: 7f943cb4-0aef-4d97-98ab-bfb03fa41d92
 spec:
-  clusterIP: 10.43.57.251
-  clusterIPs:
-  - 10.43.57.251
-  internalTrafficPolicy: Cluster
-  ipFamilies:
-  - IPv4
-  ipFamilyPolicy: SingleStack
   ports:
-  - port: 9000
+  - port: 9001
     protocol: TCP
     targetPort: 9000
   selector:
     app: mealie
-  sessionAffinity: None
-  type: ClusterIP
-status:
-  loadBalancer: {}
+  type: LoadBalancer
